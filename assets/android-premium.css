@@ -1536,3 +1536,180 @@ html.android-app body.light .toast{color:#fff}
 @media(prefers-reduced-motion:reduce){
   html.android-app *,html.android-app *::before,html.android-app *::after{animation:none!important;transition:none!important}
 }
+
+
+/* ===== ANDROID APP-FIRST EXPERIENCE =====
+   Dedicated compact mobile shell for Capacitor Android.
+   The website remains untouched; existing finance views and Firebase state are reused. */
+html.android-app body{
+  padding-bottom:calc(86px + env(safe-area-inset-bottom));
+  background:
+    radial-gradient(ellipse at 88% 0%,rgba(222,169,70,.17),transparent 35%),
+    linear-gradient(160deg,#080806 0%,#100d08 58%,#080807 100%);
+}
+html.android-app aside{
+  position:relative;
+  display:block;
+  padding:calc(8px + env(safe-area-inset-top)) 14px 8px;
+  border:0;
+  border-bottom:1px solid rgba(231,189,98,.16);
+  background:linear-gradient(180deg,#17130b,#0b0a08);
+  box-shadow:0 8px 24px rgba(0,0,0,.24);
+}
+html.android-app aside .brand{display:none!important}
+html.android-app aside .profile-card{
+  display:flex;
+  align-items:center;
+  min-height:54px;
+  margin:0;
+  padding:5px 8px;
+  border:0;
+  border-radius:0;
+  background:transparent;
+}
+html.android-app aside .profile-photo-wrap,
+html.android-app aside .profile-photo{width:38px;height:38px;flex-basis:38px}
+html.android-app aside .profile-info{flex:1}
+html.android-app aside .profile-info b{font-size:13px}
+html.android-app aside .profile-info small{font-size:9px;letter-spacing:.7px;text-transform:uppercase}
+html.android-app aside .profile-edit{
+  width:34px;height:34px;min-height:34px;border-radius:11px;
+}
+html.android-app main{display:block;min-height:calc(100dvh - 62px)}
+html.android-app header{
+  position:sticky;
+  top:0;
+  z-index:80;
+  display:flex;
+  justify-content:flex-end;
+  min-height:54px;
+  padding:7px 14px;
+  background:rgba(9,8,7,.94);
+  border-bottom:1px solid rgba(231,189,98,.13);
+}
+html.android-app header .search{display:none!important}
+html.android-app header .ic{display:none!important}
+html.android-app #cloudPanel{margin-left:auto}
+html.android-app #cloudToggle{
+  width:40px;height:40px;border-radius:13px;
+  font-size:18px;
+}
+html.android-app .wrap{padding:15px 13px 30px;max-width:680px;margin:0 auto}
+html.android-app .title{
+  align-items:center;
+  gap:8px;
+  margin:1px 2px 14px;
+}
+html.android-app .title h1{font-size:21px;letter-spacing:-.45px}
+html.android-app .title>div:not(.date){font-size:11px}
+html.android-app .title .date{margin-left:auto}
+html.android-app .g4{gap:9px}
+html.android-app .g4>.card{
+  min-height:118px;
+  padding:13px 11px;
+  border-radius:17px;
+}
+html.android-app .g4>.card:after{
+  content:"";position:absolute;right:-30px;top:-35px;width:95px;height:95px;
+  border-radius:50%;background:radial-gradient(circle,rgba(239,190,92,.16),transparent 70%);
+  pointer-events:none;
+}
+html.android-app .stat{gap:8px;min-height:78px}
+html.android-app .stat .e{font-size:23px}
+html.android-app .stat small{font-size:9px;line-height:1.35}
+html.android-app .stat b{font-size:clamp(15px,4.1vw,20px);line-height:1.15}
+html.android-app .g3{gap:11px;margin-top:11px}
+html.android-app .card{border-radius:17px;padding:14px}
+html.android-app .card h2{font-size:14px}
+html.android-app .chartbox,.android-app .tablewrap{border-radius:14px}
+html.android-app .toolbar{gap:7px}
+html.android-app .toolbar>*{flex:1 1 45%;max-width:none}
+html.android-app .toolbar input{flex-basis:100%}
+html.android-app .tx{padding:12px 0}
+html.android-app .tx .th{width:42px;height:42px;border-radius:13px}
+html.android-app .btn,.android-app .sm,.android-app .mini{min-height:42px;border-radius:12px}
+html.android-app #nav.mobile-nav{
+  display:flex;
+  position:fixed;
+  left:10px;right:10px;bottom:calc(8px + env(safe-area-inset-bottom));
+  z-index:120;
+  justify-content:space-around;
+  align-items:center;
+  gap:3px;
+  padding:7px 6px;
+  border:1px solid rgba(231,189,98,.3);
+  border-radius:21px;
+  background:rgba(20,17,11,.96);
+  box-shadow:0 12px 38px rgba(0,0,0,.52),inset 0 1px rgba(255,231,180,.06);
+  backdrop-filter:blur(24px);
+  -webkit-backdrop-filter:blur(24px);
+}
+html.android-app #nav.mobile-nav>a{
+  flex:1 1 20%;
+  min-width:0;
+  min-height:54px;
+  padding:5px 2px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:3px;
+  border:1px solid transparent;
+  border-radius:15px;
+  color:#b9aa86;
+  font-size:9px;
+  font-weight:600;
+  letter-spacing:.1px;
+}
+html.android-app #nav.mobile-nav>a i{
+  width:auto;font-style:normal;font-size:20px;line-height:21px;
+}
+html.android-app #nav.mobile-nav>a.on{
+  color:#ffe6ad;
+  background:linear-gradient(180deg,rgba(181,132,47,.3),rgba(93,62,18,.17));
+  border-color:rgba(255,218,139,.3);
+  box-shadow:inset 0 0 18px rgba(255,214,126,.07);
+}
+html.android-app #nav.mobile-nav>a[data-secondary]{display:none!important}
+html.android-app #nav.mobile-nav>a#mobileMoreBtn{display:flex}
+html.android-app #mobileMoreMenu{
+  position:fixed;
+  left:14px;right:14px;bottom:calc(79px + env(safe-area-inset-bottom));
+  z-index:130;
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:8px;
+  padding:12px;
+  border:1px solid rgba(231,189,98,.32);
+  border-radius:19px;
+  background:rgba(20,17,11,.98);
+  box-shadow:0 20px 50px rgba(0,0,0,.56);
+  backdrop-filter:blur(24px);
+}
+html.android-app #mobileMoreMenu[hidden]{display:none!important}
+html.android-app #mobileMoreMenu>a,
+html.android-app #mobileMoreMenu>button{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  min-height:46px;padding:9px;border-radius:12px;
+  border:1px solid rgba(231,189,98,.2);
+  color:#f6e4b8;background:linear-gradient(145deg,#2a2112,#15120c);
+  text-decoration:none;font:600 12px system-ui,sans-serif;
+}
+html.android-app #mobileMoreMenu>button{cursor:pointer}
+html.android-app #mobileMoreMenu>a i{font-style:normal}
+html.android-app .toast{bottom:calc(91px + env(safe-area-inset-bottom))}
+html.android-app body.light aside,
+html.android-app body.light header{background:rgba(255,253,247,.97);border-color:#e4d5b5}
+html.android-app body.light #nav.mobile-nav{background:rgba(255,253,247,.97);border-color:#dfcfaa}
+html.android-app body.light #nav.mobile-nav>a{color:#80683b}
+html.android-app body.light #nav.mobile-nav>a.on{color:#684717;background:linear-gradient(180deg,#f5e6bf,#fff8e9)}
+html.android-app body.light #mobileMoreMenu{background:rgba(255,253,247,.99);border-color:#dfcfaa}
+html.android-app body.light #mobileMoreMenu>a,
+html.android-app body.light #mobileMoreMenu>button{color:#684717;background:#fff8e9;border-color:#dfcfaa}
+@media(max-width:370px){
+  html.android-app .wrap{padding-left:10px;padding-right:10px}
+  html.android-app .g4>.card{padding:11px 9px}
+  html.android-app .stat{gap:6px}
+  html.android-app .stat .e{font-size:20px}
+  html.android-app .stat b{font-size:15px}
+}
