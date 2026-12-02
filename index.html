@@ -122,6 +122,28 @@ input,select,textarea{font-size:16px;min-height:44px}
  .profile-info b{font-size:12px}
  .profile-edit{width:28px;height:28px;min-height:28px}
 }
+
+
+/* Android navigation and identity: final app-shell overrides */
+html.android-app body{padding-bottom:calc(112px + env(safe-area-inset-bottom))!important;}
+html.android-app aside .profile-card{display:flex!important;position:relative;z-index:2;min-height:66px;margin:0;padding:calc(8px + env(safe-area-inset-top)) 15px 8px;gap:12px;border:0;border-bottom:1px solid rgba(231,189,98,.2);border-radius:0;background:linear-gradient(100deg,rgba(36,27,13,.98),rgba(13,12,9,.98));}
+html.android-app aside .profile-photo-wrap,html.android-app aside .profile-photo{width:46px;height:46px;flex:0 0 46px;border-radius:50%;}
+html.android-app aside .profile-photo{border:2px solid #e9bd65;box-shadow:0 0 0 4px rgba(231,189,98,.1),0 5px 18px #0008;}
+html.android-app aside .profile-info b{font-size:14px;color:#ffedc7;letter-spacing:.1px;}
+html.android-app aside .profile-info small{font-size:10px;color:#c8b58b;letter-spacing:.6px;}
+html.android-app aside .profile-edit{width:36px;height:36px;min-height:36px;border-radius:12px;color:#ffe6ad;background:rgba(231,189,98,.12);border:1px solid rgba(231,189,98,.28);}
+html.android-app #nav{display:none!important;}
+html.android-app #androidNav.mobile-nav{display:flex!important;left:10px;right:10px;bottom:calc(9px + env(safe-area-inset-bottom));min-height:76px;padding:8px 8px calc(8px + env(safe-area-inset-bottom));}
+html.android-app #androidNav.mobile-nav>a{min-height:58px;gap:5px;font-size:10px;font-weight:700;}
+html.android-app #androidNav.mobile-nav>a i{font-size:22px;line-height:24px;}
+html.android-app #androidNav.mobile-nav>a.on:not(.nav-add){color:#ffe7b0;background:linear-gradient(180deg,rgba(178,130,43,.34),rgba(89,57,14,.2));border-color:rgba(255,219,143,.35);}
+html.android-app #androidNav.mobile-nav>a.nav-add{width:64px;flex:0 0 64px;height:64px;min-height:64px;margin-top:-25px;border-radius:21px;}
+html.android-app #view-profile .profile-hero{min-height:126px;}
+html.android-app .view{scroll-margin-top:70px;}
+html.android-app body.light aside .profile-card{background:linear-gradient(100deg,#fff8e7,#f2e6ca);border-color:#dfcfaa;}
+html.android-app body.light aside .profile-info b{color:#4a3717;}
+html.android-app body.light aside .profile-info small{color:#756443;}
+@media(max-width:370px){html.android-app aside .profile-photo-wrap,html.android-app aside .profile-photo{width:42px;height:42px;flex-basis:42px;}html.android-app #androidNav.mobile-nav>a{font-size:9px;}}
 </style>
 <link rel="stylesheet" href="./assets/android-premium.css">
 </head>
@@ -399,7 +421,40 @@ function categoryIndex(t){
  return found>=0?found:4;
 }
 function catName(i){return CATS[Number(i)]?.n||"Lainnya"}
-function setView(name){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id==="view-"+name));document.querySelectorAll("nav a[data-view]").forEach(a=>a.classList.toggle("on",a.dataset.view===name));if(name==="transactions")renderTransactions();if(name==="calendar")renderCalendar();if(name==="analysis")renderAnalysis();if(name==="savings")renderSavings();if(name==="add-expense"){resetTxForm();$("amt")?.focus({preventScroll:true})}if(name==="profile")renderProfile();window.scrollTo({top:0,behavior:"smooth"})}
+let androidViewStack=["dashboard"];
+function activateView(name){
+ document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id==="view-"+name));
+ document.querySelectorAll("nav a[data-view]").forEach(a=>a.classList.toggle("on",a.dataset.view===name));
+ if(name==="transactions")renderTransactions();
+ if(name==="calendar")renderCalendar();
+ if(name==="analysis")renderAnalysis();
+ if(name==="savings")renderSavings();
+ if(name==="add-expense"){resetTxForm();$("amt")?.focus({preventScroll:true})}
+ if(name==="profile")renderProfile();
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+function setView(name,options={}){
+ if(!document.getElementById("view-"+name))return;
+ const current=androidViewStack[androidViewStack.length-1]||"dashboard";
+ if(current===name){activateView(name);return}
+ if(document.documentElement.classList.contains("android-app")){
+   if(options.fromPop){if(androidViewStack.length>1)androidViewStack.pop();}
+   else if(options.replace)androidViewStack[androidViewStack.length-1]=name;
+   else androidViewStack.push(name);
+   if(!options.fromPop){history.pushState({financialReport:true,view:name},"","#"+name);}
+ }else{androidViewStack=[name]}
+ activateView(name);
+}
+if(document.documentElement.classList.contains("android-app")){
+ history.replaceState({financialReport:true,view:"dashboard"},"","#dashboard");
+ window.addEventListener("popstate",()=>{
+   const menu=$("mobileMoreMenu");
+   if(menu&&!menu.hidden){menu.hidden=true;$("mobileMoreBtn")?.setAttribute("aria-expanded","false");history.pushState({financialReport:true,view:androidViewStack.at(-1)},"","#"+(androidViewStack.at(-1)||"dashboard"));return;}
+   if(androidViewStack.length>1){androidViewStack.pop();activateView(androidViewStack.at(-1)||"dashboard");}
+   else{activateView("dashboard");toast("Anda sudah berada di halaman utama");}
+   history.pushState({financialReport:true,view:androidViewStack.at(-1)||"dashboard"},"","#"+(androidViewStack.at(-1)||"dashboard"));
+ });
+}
 document.querySelectorAll("nav a[data-view]").forEach(a=>a.addEventListener("click",()=>setView(a.dataset.view)));
 document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>setView(b.dataset.go)));
 $("quickSettings").onclick=()=>setView("settings");
