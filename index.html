@@ -5,10 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#050a1c">
 <script>
-/* Add a native-only class before styles paint; the public website stays on its own design. */
+/* Detect the Capacitor Android WebView before first paint.
+   Capacitor's bridge is not guaranteed to exist in this early inline script,
+   so use the app's localhost origin + Android WebView user agent as fallback.
+   Normal Android Chrome visits to the public website remain unchanged. */
 try {
   const nativeCap = window.Capacitor;
-  if (nativeCap?.isNativePlatform?.() && nativeCap?.getPlatform?.() === "android") {
+  const capacitorAndroid = !!(nativeCap?.isNativePlatform?.() && nativeCap?.getPlatform?.() === "android");
+  const androidWebView = location.hostname === "localhost" &&
+    /Android/i.test(navigator.userAgent) &&
+    (/(; wv\)|Version\/\d+\.\d+)/i.test(navigator.userAgent) || !!window.Capacitor);
+  if (capacitorAndroid || androidWebView) {
     document.documentElement.classList.add("android-app");
   }
 } catch (_) {}
@@ -23,7 +30,7 @@ aside{width:260px;background:var(--side);border-right:1px solid var(--bd);paddin
 .logo{width:40px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--grn),var(--pri));display:grid;place-items:center;color:#04132a;font-size:21px}
 .prof{text-align:center;margin:10px 0 16px}.avatar{width:90px;height:90px;border-radius:50%;margin:0 auto 10px;background:linear-gradient(135deg,#f6a35a,#2f7bff 60%,#0b1433);border:2px solid var(--pri);display:grid;place-items:center;font-size:30px;font-weight:700}
 .prof h3{font-size:16px}.prof p{color:var(--mut);font-size:12px;margin-top:6px}
-nav{display:grid;gap:4px}nav a{display:flex;gap:12px;align-items:center;padding:11px 12px;border-radius:10px;color:var(--tx);text-decoration:none;cursor:pointer}nav a:hover{background:#16224d}nav a.on{background:linear-gradient(90deg,#1747b8,#1f5fe0);border:1px solid var(--pri)}nav i{font-style:normal;width:22px;text-align:center;font-size:17px}
+#androidNav{display:none}nav{display:grid;gap:4px}nav a{display:flex;gap:12px;align-items:center;padding:11px 12px;border-radius:10px;color:var(--tx);text-decoration:none;cursor:pointer}nav a:hover{background:#16224d}nav a.on{background:linear-gradient(90deg,#1747b8,#1f5fe0);border:1px solid var(--pri)}nav i{font-style:normal;width:22px;text-align:center;font-size:17px}
 .quote{margin-top:auto;border:1px solid var(--bd);border-radius:12px;padding:22px 12px 14px;background:linear-gradient(180deg,#0e1a45,#1b2a58);font-style:italic;text-align:center;color:#fff}
 .dm{display:flex;justify-content:space-between;align-items:center;padding:10px 6px}.sw{width:44px;height:24px;border-radius:12px;background:var(--pri);position:relative;border:0;cursor:pointer}.sw:after{content:"";position:absolute;top:3px;right:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.2s}body.light .sw{background:#9aa6d0}body.light .sw:after{right:23px}
 main{flex:1;min-width:0}header{display:flex;gap:12px;align-items:center;padding:14px 20px;border-bottom:1px solid var(--bd)}.search{flex:1;max-width:740px;background:var(--card);border:1px solid var(--bd);border-radius:22px;padding:12px 18px;color:var(--tx);font-size:14px}.ic{width:38px;height:38px;border-radius:10px;background:var(--card);border:1px solid var(--bd);display:grid;place-items:center}
@@ -170,7 +177,7 @@ html.android-app body.light aside .profile-info small{color:#756443;}
     <a data-view="backup"><i>☁️</i>Backup &amp; Restore</a>
     <a href="#" id="navExport"><i>📤</i>Ekspor Data</a>
   </nav>
-  <nav id="androidNav" aria-label="Navigasi Android">
+  <nav id="androidNav" class="mobile-nav" aria-label="Navigasi utama aplikasi">
     <a class="on" data-view="dashboard"><i>⌂</i><span>Beranda</span></a>
     <a data-view="transactions"><i>▤</i><span>Transaksi</span></a>
     <a class="nav-add" data-view="add-expense" aria-label="Tambah Pengeluaran"><i>＋</i><span>Tambah</span></a>
