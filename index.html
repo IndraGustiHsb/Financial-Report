@@ -247,15 +247,17 @@ $("profilePhotoInput").addEventListener("change",()=>{
       const canvas=document.createElement("canvas"),size=320;
       const scale=Math.min(size/img.width,size/img.height);
       canvas.width=Math.max(1,Math.round(img.width*scale));canvas.height=Math.max(1,Math.round(img.height*scale));
-      canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);
+      const ctx=canvas.getContext("2d");
+      if(!ctx){toast("Browser tidak mendukung pemrosesan foto");return}
+      ctx.drawImage(img,0,0,canvas.width,canvas.height);
       try{localStorage.setItem(PROFILE_PHOTO_KEY,canvas.toDataURL("image/jpeg",.82));renderProfile();toast("Foto profil berhasil diperbarui")}
       catch(e){toast("Penyimpanan foto penuh. Pilih foto yang lebih kecil")}
     };
     img.onerror=()=>toast("Foto tidak dapat dibaca");
     img.src=reader.result;
   };
-  img.onerror=()=>toast("Foto tidak dapat dibaca");
-  img.src=reader.result;
+  reader.onerror=()=>toast("File foto gagal dibaca");
+  reader.readAsDataURL(file);
   $("profilePhotoInput").value="";
 };
 $("editProfileName").addEventListener("click",()=>{
