@@ -139,20 +139,22 @@ input,select,textarea{font-size:16px;min-height:44px}
     <button type="button" id="editProfileName" class="profile-edit" title="Edit nama profil" aria-label="Edit nama profil">✎</button>
   </section>
   <nav id="nav">
-    <a class="on" data-view="dashboard"><i>🏠</i>Dashboard</a>
-    <a data-view="transactions"><i>🧾</i>Transaksi</a>
-    <a data-view="calendar"><i>📅</i>Kalender</a>
-    <a data-view="savings"><i>💰</i>Tabungan Bulanan</a>
-    <a data-view="analysis"><i>📊</i>Analisis</a>
-    <a data-view="settings" data-secondary="true"><i>⚙️</i>Pengaturan</a>
-    <a data-view="backup" data-secondary="true"><i>☁️</i>Backup &amp; Restore</a>
-    <a href="#" id="navExport" data-secondary="true"><i>📤</i>Ekspor Data</a>
+    <a class="on" data-view="dashboard"><i>⌂</i>Beranda</a>
+    <a data-view="transactions"><i>↕</i>Transaksi</a>
+    <a data-view="calendar"><i>▦</i>Kalender</a>
+    <a data-view="analysis"><i>▥</i>Laporan</a>
     <a href="#" id="mobileMoreBtn" aria-expanded="false" aria-controls="mobileMoreMenu"><i>•••</i>Lainnya</a>
+    <a data-view="savings" data-secondary="true"><i>◇</i>Tabungan Bulanan</a>
+    <a data-view="settings" data-secondary="true"><i>⚙</i>Pengaturan</a>
+    <a data-view="backup" data-secondary="true"><i>☁</i>Backup &amp; Restore</a>
+    <a href="#" id="navExport" data-secondary="true"><i>⇧</i>Ekspor Data</a>
     <div id="mobileMoreMenu" hidden>
-      <a data-view="settings"><i>⚙️</i>Pengaturan</a>
-      <a data-view="backup"><i>☁️</i>Backup &amp; Restore</a>
-      <button type="button" id="mobileExportBtn">📤 Ekspor Data (CSV)</button>
-      <button type="button" id="mobileThemeBtn">☀️ / 🌙 Ganti Tema</button>
+      <a data-view="savings"><i>◇</i>Tabungan Bulanan</a>
+      <a data-view="settings"><i>⚙</i>Pengaturan</a>
+      <a data-view="backup"><i>☁</i>Backup &amp; Restore</a>
+      <button type="button" id="mobileProfileBtn">◉ Edit Profil</button>
+      <button type="button" id="mobileExportBtn">⇧ Ekspor Data (CSV)</button>
+      <button type="button" id="mobileThemeBtn">◐ Ganti Tema</button>
     </div>
   </nav>
   <div class="quote">“Hidup lebih tenang dengan keuangan yang terencana.”</div>
