@@ -97,6 +97,22 @@ input,select,textarea{font-size:16px;min-height:44px}
 @media(max-width:390px){.g4{grid-template-columns:1fr}.title h1{font-size:18px}.card{padding:11px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 
+
+/* Editable user profile */
+.profile-card{display:flex;align-items:center;gap:11px;padding:12px;margin:6px 0 12px;border:1px solid rgba(139,157,226,.22);border-radius:14px;background:linear-gradient(120deg,rgba(49,215,245,.09),rgba(167,139,250,.12),rgba(255,111,174,.08))}
+.profile-photo-wrap{position:relative;flex:0 0 54px;width:54px;height:54px}
+.profile-photo{width:54px;height:54px;display:block;object-fit:cover;border-radius:50%;border:2px solid rgba(49,215,245,.8);background:var(--card);box-shadow:0 0 0 4px rgba(167,139,250,.12),0 0 20px rgba(49,215,245,.15)}
+.profile-camera{position:absolute;right:-4px;bottom:-3px;width:24px;height:24px;min-height:24px;padding:0;border:2px solid var(--side);border-radius:50%;background:linear-gradient(135deg,#06b6d4,#8b5cf6,#ec4899);color:white;font-size:12px;cursor:pointer}
+.profile-info{min-width:0;flex:1}.profile-info b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px}.profile-info small{display:block;color:var(--mut);font-size:11px;margin-top:3px}
+.profile-edit{width:30px;height:30px;min-height:30px;border:1px solid rgba(167,139,250,.35);border-radius:9px;background:rgba(167,139,250,.14);color:var(--tx);cursor:pointer;font-size:17px}
+.profile-edit:hover,.profile-camera:hover{filter:brightness(1.2);transform:translateY(-1px)}
+@media(max-width:800px){
+ .profile-card{margin:7px 0 9px;padding:7px 10px;gap:9px;border-radius:11px}
+ .profile-photo-wrap,.profile-photo{width:38px;height:38px;flex-basis:38px}
+ .profile-camera{width:21px;height:21px;min-height:21px;font-size:10px}
+ .profile-info b{font-size:12px}
+ .profile-edit{width:28px;height:28px;min-height:28px}
+}
 </style>
 <link rel="stylesheet" href="./assets/android-premium.css">
 </head>
@@ -104,6 +120,15 @@ input,select,textarea{font-size:16px;min-height:44px}
 <div id="appSplash" aria-label="Financial Report" role="status"><img src="./assets/financial-report-logo.svg" alt=""><strong>Financial Report</strong><span>Personal Finance Dashboard</span></div>
 <aside>
   <div class="brand"><img class="brand-logo" src="./assets/financial-report-logo.svg" alt="Financial Report"><div>Financial Report<small>Personal Finance Dashboard</small></div></div>
+  <section class="profile-card" aria-label="Profil pengguna">
+    <div class="profile-photo-wrap">
+      <img id="profilePhoto" class="profile-photo" alt="Foto profil" src="./assets/financial-report-logo.svg">
+      <button type="button" id="uploadProfileBtn" class="profile-camera" title="Upload foto profil" aria-label="Upload foto profil">📷</button>
+      <input type="file" id="profilePhotoInput" accept="image/png,image/jpeg,image/webp" hidden>
+    </div>
+    <div class="profile-info"><b id="profileDisplayName">Pengguna</b><small>Personal Account</small></div>
+    <button type="button" id="editProfileName" class="profile-edit" title="Edit nama profil" aria-label="Edit nama profil">✎</button>
+  </section>
   <nav id="nav">
     <a class="on" data-view="dashboard"><i>🏠</i>Dashboard</a>
     <a data-view="transactions"><i>🧾</i>Transaksi</a>
@@ -204,6 +229,43 @@ input,select,textarea{font-size:16px;min-height:44px}
 const DEFAULTS={user:"Pengguna",budget:2000000,goal:1000000,saved:350000,allocationsByMonth:{},closedBooks:{}};
 const CATS=[{n:"Makan & Minum",t:"Makan",c:"#19e08a",e:"🍜"},{n:"Transportasi",t:"Transport",c:"#2f8bff",e:"🚌"},{n:"Kebutuhan Kos",t:"Kos",c:"#f5a623",e:"🏠"},{n:"Hiburan",t:"Hiburan",c:"#a366ff",e:"🎮"},{n:"Lainnya",t:"Lainnya",c:"#ff5fb0",e:"📦"}];
 const $=id=>document.getElementById(id);
+const PROFILE_PHOTO_KEY="fin-profile-photo-v1";
+function renderProfile(){
+  const name=String(state.user||DEFAULTS.user).trim()||DEFAULTS.user;
+  $("profileDisplayName").textContent=name;
+  $("profilePhoto").src=localStorage.getItem(PROFILE_PHOTO_KEY)||"./assets/financial-report-logo.svg";
+}
+$("uploadProfileBtn").addEventListener("click",()=>$("profilePhotoInput").click());
+$("profilePhotoInput").addEventListener("change",()=>{
+  const file=$("profilePhotoInput").files?.[0]; if(!file)return;
+  if(!/^image\/(jpeg|png|webp)$/.test(file.type)){toast("Gunakan foto JPG, PNG, atau WEBP");return}
+  if(file.size>8*1024*1024){toast("Ukuran foto maksimal 8 MB");return}
+  const reader=new FileReader();
+  reader.onload=()=>{
+    const img=new Image();
+    img.onload=()=>{
+      const canvas=document.createElement("canvas"),size=320;
+      const scale=Math.min(size/img.width,size/img.height);
+      canvas.width=Math.max(1,Math.round(img.width*scale));canvas.height=Math.max(1,Math.round(img.height*scale));
+      canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);
+      try{localStorage.setItem(PROFILE_PHOTO_KEY,canvas.toDataURL("image/jpeg",.82));renderProfile();toast("Foto profil berhasil diperbarui")}
+      catch(e){toast("Penyimpanan foto penuh. Pilih foto yang lebih kecil")}
+    };
+    img.onerror=()=>toast("Foto tidak dapat dibaca");
+    img.src=reader.result;
+  };
+  img.onerror=()=>toast("Foto tidak dapat dibaca");
+  img.src=reader.result;
+  $("profilePhotoInput").value="";
+};
+$("editProfileName").addEventListener("click",()=>{
+  const next=prompt("Masukkan nama profil:",state.user||DEFAULTS.user);
+  if(next===null)return;
+  const name=next.trim();
+  if(!name){toast("Nama profil tidak boleh kosong");return}
+  state.user=name;persist();renderAll();toast("Nama profil berhasil diperbarui");
+});
+
 const cloudToggle=$("cloudToggle"),cloudMenu=$("cloudMenu");
 cloudToggle?.addEventListener("click",()=>{const open=cloudMenu.hidden;cloudMenu.hidden=!open;cloudToggle.setAttribute("aria-expanded",String(open));});
 document.addEventListener("click",e=>{if(cloudMenu&&!cloudMenu.hidden&&!e.target.closest("#cloudPanel")){cloudMenu.hidden=true;cloudToggle?.setAttribute("aria-expanded","false")}});
@@ -445,7 +507,7 @@ $("backupBtn").onclick=$("backupBtn2").onclick=backup;$("restoreBtn").onclick=re
 $("csvBtn").onclick=$("navExport").onclick=e=>{if(e)e.preventDefault();exportCSV()};$("pdfBtn").onclick=()=>window.print();
 $("q").oninput=()=>{const v=$("q").value;setView("transactions");$("txSearch").value=v;renderTransactions()};
 addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();$("q").focus()}});
-function renderAll(){ $("welcomeName").textContent=state.user.split(" ")[0];$("today").textContent="📅 "+today.toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"long",year:"numeric"});renderDashboard();renderSettings();renderSavings();renderTransactions();renderAnalysis()}
+function renderAll(){ renderProfile();$("welcomeName").textContent=state.user.split(" ")[0];$("today").textContent="📅 "+today.toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"long",year:"numeric"});renderDashboard();renderSettings();renderSavings();renderTransactions();renderAnalysis()}
 populateCats();$("txDate").value=iso(today);renderAll();
 // Bridge untuk modul Firebase: state yang sama dipakai web dan aplikasi Android.
 window.dashboardGetState=()=>({...state,transactions:tx});
