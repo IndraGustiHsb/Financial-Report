@@ -3,7 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#050a1c"><meta name="application-name" content="Financial Report"><meta name="description" content="Kelola anggaran, transaksi, tabungan, dan laporan keuangan pribadi dalam satu dashboard."><link rel="icon" type="image/svg+xml" href="./assets/financial-report-logo.svg"><title>Financial Report</title>
+<meta name="theme-color" content="#050a1c">
+<script>
+/* Add a native-only class before styles paint; the public website stays on its own design. */
+try {
+  const nativeCap = window.Capacitor;
+  if (nativeCap?.isNativePlatform?.() && nativeCap?.getPlatform?.() === "android") {
+    document.documentElement.classList.add("android-app");
+  }
+} catch (_) {}
+</script><meta name="application-name" content="Financial Report"><meta name="description" content="Kelola anggaran, transaksi, tabungan, dan laporan keuangan pribadi dalam satu dashboard."><link rel="icon" type="image/svg+xml" href="./assets/financial-report-logo.svg"><title>Financial Report</title>
 <style>
 :root{--bg:#050a1c;--side:#08102a;--card:#0b1433;--bd:#1c2a5a;--tx:#e8ecff;--mut:#9aa6d0;--pri:#2f7bff;--grn:#19e08a;--red:#ff5470;--orange:#f5902e}
 body.light{--bg:#eef2fb;--side:#fff;--card:#fff;--bd:#d6ddf0;--tx:#16204a;--mut:#5b668f}
@@ -135,9 +144,16 @@ input,select,textarea{font-size:16px;min-height:44px}
     <a data-view="calendar"><i>📅</i>Kalender</a>
     <a data-view="savings"><i>💰</i>Tabungan Bulanan</a>
     <a data-view="analysis"><i>📊</i>Analisis</a>
-    <a data-view="settings"><i>⚙️</i>Pengaturan</a>
-    <a data-view="backup"><i>☁️</i>Backup &amp; Restore</a>
-    <a href="#" id="navExport"><i>📤</i>Ekspor Data</a>
+    <a data-view="settings" data-secondary="true"><i>⚙️</i>Pengaturan</a>
+    <a data-view="backup" data-secondary="true"><i>☁️</i>Backup &amp; Restore</a>
+    <a href="#" id="navExport" data-secondary="true"><i>📤</i>Ekspor Data</a>
+    <a href="#" id="mobileMoreBtn" aria-expanded="false" aria-controls="mobileMoreMenu"><i>•••</i>Lainnya</a>
+    <div id="mobileMoreMenu" hidden>
+      <a data-view="settings"><i>⚙️</i>Pengaturan</a>
+      <a data-view="backup"><i>☁️</i>Backup &amp; Restore</a>
+      <button type="button" id="mobileExportBtn">📤 Ekspor Data (CSV)</button>
+      <button type="button" id="mobileThemeBtn">☀️ / 🌙 Ganti Tema</button>
+    </div>
   </nav>
   <div class="quote">“Hidup lebih tenang dengan keuangan yang terencana.”</div>
   <div class="dm"><span>🌙 Dark Mode</span><button class="sw" id="theme" aria-label="Ganti tema"></button></div>
@@ -499,6 +515,27 @@ $("saveSettings").onclick=()=>{state.user=$("nameInput").value.trim()||DEFAULTS.
 function setTheme(light){document.body.classList.toggle("light",light);localStorage.setItem("fin-theme",light?"l":"d")}
 $("theme").onclick=$("theme2").onclick=()=>setTheme(!document.body.classList.contains("light"));
 if(localStorage.getItem("fin-theme")==="l")setTheme(true);
+const mobileMoreBtn=$("mobileMoreBtn"),mobileMoreMenu=$("mobileMoreMenu");
+mobileMoreBtn?.addEventListener("click",e=>{
+  e.preventDefault();
+  const open=mobileMoreMenu.hidden;
+  mobileMoreMenu.hidden=!open;
+  mobileMoreBtn.setAttribute("aria-expanded",String(open));
+});
+mobileMoreMenu?.querySelectorAll("a[data-view]").forEach(a=>a.addEventListener("click",()=>{
+  mobileMoreMenu.hidden=true;
+  mobileMoreBtn?.setAttribute("aria-expanded","false");
+}));
+$("mobileExportBtn")?.addEventListener("click",()=>{
+  mobileMoreMenu.hidden=true;
+  mobileMoreBtn?.setAttribute("aria-expanded","false");
+  exportCSV();
+});
+$("mobileThemeBtn")?.addEventListener("click",()=>{
+  setTheme(!document.body.classList.contains("light"));
+  mobileMoreMenu.hidden=true;
+  mobileMoreBtn?.setAttribute("aria-expanded","false");
+});
 function download(name,content,type){const blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
 function exportCSV(){const rows=[["Tanggal","Keterangan","Kategori","Jumlah"],...tx.map(t=>[t.date,t.description,catName(categoryIndex(t)),t.amount])];const csv=rows.map(r=>r.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\r\n");download("financial-report.csv","\ufeff"+csv,"text/csv;charset=utf-8");toast("File CSV berhasil dibuat")}
 function backup(){persist();download("backup-financial-report.json",JSON.stringify(state,null,2),"application/json");toast("Backup berhasil dibuat")}
