@@ -882,3 +882,97 @@ body.light .tx .th,body.light .tablewrap th{color:#fff}
   @keyframes fullColorLift{0%,100%{box-shadow:0 12px 30px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.07)}50%{box-shadow:0 14px 34px rgba(65,113,255,.12),0 0 18px rgba(183,83,255,.08),inset 0 1px rgba(255,255,255,.09)}}
 }
 @media(prefers-reduced-motion:reduce){.wrap .card{animation:none}}
+
+
+/* GOLDEN SUNSET ACCENT — replace pink accents with bright orange and luminous gold. */
+:root{
+  --fc-pink:#ffb52e;
+  --v-pink:#ffb52e;
+}
+body:not(.light){
+  background-image:
+    radial-gradient(ellipse at 0% 4%,rgba(35,130,255,.25),transparent 30%),
+    radial-gradient(ellipse at 100% 4%,rgba(255,157,32,.2),transparent 27%),
+    radial-gradient(ellipse at 85% 55%,rgba(142,78,255,.17),transparent 31%),
+    radial-gradient(ellipse at 5% 94%,rgba(29,224,190,.14),transparent 28%),
+    radial-gradient(ellipse at 55% 100%,rgba(255,190,54,.13),transparent 30%),
+    #080d22;
+}
+aside{
+  background:
+    radial-gradient(ellipse at 0 0,rgba(39,143,255,.32),transparent 48%),
+    radial-gradient(ellipse at 100% 42%,rgba(255,166,35,.22),transparent 44%),
+    radial-gradient(ellipse at 0 100%,rgba(255,190,65,.16),transparent 40%),
+    linear-gradient(180deg,#101b48 0%,#171b3d 52%,#28203b 100%);
+}
+.brand:after{
+  background:linear-gradient(90deg,#32e6ff,#438cff,#a875ff,#ff9c22,#ffe16b,#4ce4b3);
+}
+nav a:nth-child(6n+4):not(.on){--nav-tint:rgba(255,163,42,.16)}
+nav a:nth-child(6n+5):not(.on){--nav-tint:rgba(255,205,74,.17)}
+nav a.on{background:linear-gradient(105deg,#167de9 0%,#6955f5 48%,#ed941c 100%)}
+header{
+  background:linear-gradient(100deg,rgba(8,28,66,.96),rgba(36,30,76,.94) 54%,rgba(91,54,19,.92));
+}
+.title h1{
+  background:linear-gradient(90deg,#fff 0%,#8cecff 28%,#c3a0ff 55%,#ffd36a 82%,#ff9c32 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.wrap .card:nth-child(6n+4){background:linear-gradient(145deg,rgba(166,83,24,.58),rgba(15,25,59,.97) 75%)}
+.g4>.card:nth-child(4n+3){background:linear-gradient(145deg,#a95b25,#14204a 78%)}
+.g4>.card:nth-child(4n+3):after{background:radial-gradient(circle,#ffb52e,transparent 68%)}
+.tabs button:nth-child(4n),.period button:nth-child(4n){--tab-color:#e98b18}
+.tabs button.on,.period button.on{
+  background:linear-gradient(110deg,var(--tab-color,#247cff),#b97825 72%,#ffd45c);
+}
+.btn{
+  background:linear-gradient(105deg,#087fe8,#6556ed 43%,#e98b18 78%,#ffc94d);
+}
+.tx .th,.tablewrap th{
+  background:linear-gradient(100deg,#135d9e,#5741a0 55%,#bd7620);
+}
+.quote{
+  background:linear-gradient(110deg,#124e86,#59419b 52%,#a85e1c);
+  border-color:rgba(255,198,93,.42);
+}
+#cloudToggle{background:linear-gradient(120deg,#087fae,#5c50d8 58%,#d98a1d)}
+.profile-card{
+  background:
+    radial-gradient(circle at 0 0,rgba(53,228,255,.23),transparent 52%),
+    radial-gradient(circle at 100% 100%,rgba(255,181,46,.24),transparent 55%),
+    linear-gradient(120deg,rgba(18,51,103,.97),rgba(56,38,105,.96) 55%,rgba(104,64,24,.96));
+}
+.profile-photo-wrap:before{
+  background:conic-gradient(#35e4ff,#4388ff,#a477ff,#ffb52e,#ffe16b,#4ce3b1,#35e4ff);
+}
+.profile-edit:hover{background:linear-gradient(135deg,#247cff,#9b54ed 45%,#ffad25)}
+.profile-camera{background:linear-gradient(135deg,#24c9ed,#7651f2 52%,#ffad25)}
+body.light{
+  background:
+    radial-gradient(ellipse at 0 0,rgba(50,150,255,.15),transparent 30%),
+    radial-gradient(ellipse at 100% 0,rgba(255,178,48,.16),transparent 28%),
+    radial-gradient(ellipse at 85% 90%,rgba(156,112,255,.12),transparent 32%),
+    #edf2ff;
+}
+body.light aside{
+  background:
+    radial-gradient(ellipse at 0 0,rgba(64,173,255,.2),transparent 48%),
+    radial-gradient(ellipse at 100% 50%,rgba(255,185,65,.17),transparent 45%),
+    linear-gradient(180deg,#f8fbff,#fff3df);
+}
+body.light header{background:linear-gradient(100deg,rgba(225,243,255,.97),rgba(240,230,255,.97),rgba(255,241,211,.97))}
+body.light .title h1{
+  background:linear-gradient(90deg,#185da8,#7550c9 52%,#bd7417 82%,#e99a24);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+body.light .wrap .card:nth-child(6n+4){background:linear-gradient(145deg,#ffebd2,#fff 78%)}
+body.light .profile-card{
+  background:
+    radial-gradient(circle at 0 0,rgba(53,228,255,.19),transparent 52%),
+    radial-gradient(circle at 100% 100%,rgba(255,181,46,.2),transparent 55%),
+    linear-gradient(120deg,#e9f7ff,#f0ebff 55%,#fff2dc);
+}
+@media(max-width:800px){
+  header{background:linear-gradient(100deg,rgba(8,28,66,.98),rgba(36,30,76,.97),rgba(91,54,19,.95))}
+  .wrap .card:nth-child(6n+4){background:linear-gradient(145deg,rgba(166,83,24,.7),rgba(15,25,59,.97) 75%)}
+}
