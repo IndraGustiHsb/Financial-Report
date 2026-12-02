@@ -20,6 +20,14 @@ if (!ready) {
   let applyingRemote = false;
   let firstSnapshot = true;
 
+  // Status jaringan ditampilkan agar pengguna tahu kapan sinkronisasi tertunda.
+  const updateNetworkStatus = () => {
+    if (!navigator.onLine) status("Offline · perubahan menunggu koneksi", true);
+    else if (auth.currentUser) status("Online · menyiapkan sinkronisasi...");
+  };
+  window.addEventListener("offline", () => status("Offline · perubahan menunggu koneksi", true));
+  window.addEventListener("online", updateNetworkStatus);
+
   async function saveCloud() {
     const user = auth.currentUser;
     if (!user || applyingRemote || !window.dashboardGetState) return;
@@ -58,14 +66,14 @@ if (!ready) {
           window.dashboardApplyCloudState(cloud);
           applyingRemote = false;
         }
-        status("Online · sinkronisasi aktif");
+        status("Cloud aktif · real-time tersambung");
       } else if (firstSnapshot) {
         // Migrasi awal: isi cloud dengan data lokal yang sudah ada.
         await saveCloud();
         status("Data lokal disalin ke cloud");
       }
       firstSnapshot = false;
-    }, e => { console.error(e); status("Koneksi cloud gagal: " + e.message, true); });
+    }, e => { console.error(e); status("Sinkronisasi terputus: " + e.message, true); });
   });
 
   $("loginBtn").onclick = async () => {
