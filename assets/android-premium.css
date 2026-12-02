@@ -1739,7 +1739,7 @@ html.android-app #nav.mobile-nav>a.nav-add{flex:0 0 62px;min-height:62px;margin-
 html.android-app #nav.mobile-nav>a.nav-add i{font-size:31px;line-height:31px;font-weight:400}
 html.android-app #nav.mobile-nav>a.nav-add span{font-size:8px;font-weight:800}
 html.android-app .mobile-more-trigger{
-  display:none;width:39px;height:39px;min-height:39px;border-radius:13px;
+  display:grid;place-items:center;width:39px;height:39px;min-height:39px;border-radius:13px;
   border:1px solid rgba(231,189,98,.26);color:#f4d99d;
   background:linear-gradient(145deg,#2b2111,#15110a);font-size:19px;letter-spacing:2px
 }
