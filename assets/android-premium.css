@@ -976,3 +976,91 @@ body.light .profile-card{
   header{background:linear-gradient(100deg,rgba(8,28,66,.98),rgba(36,30,76,.97),rgba(91,54,19,.95))}
   .wrap .card:nth-child(6n+4){background:linear-gradient(145deg,rgba(166,83,24,.7),rgba(15,25,59,.97) 75%)}
 }
+
+
+/* BRIGHT LUXURY DASHBOARD — clearer surfaces, brighter accents, richer depth.
+   Presentation-only: no application logic, data, calculations, or Firebase behavior changed. */
+:root{
+  --bright-cyan:#55eaff;
+  --bright-blue:#65a5ff;
+  --bright-violet:#b49aff;
+  --bright-gold:#ffd36b;
+  --bright-orange:#ffad45;
+}
+body:not(.light){
+  background:
+    radial-gradient(ellipse at 8% 0%,rgba(49,174,255,.27),transparent 34%),
+    radial-gradient(ellipse at 96% 8%,rgba(255,177,64,.19),transparent 30%),
+    radial-gradient(ellipse at 70% 90%,rgba(153,111,255,.2),transparent 34%),
+    linear-gradient(135deg,#0b1534 0%,#111b3c 48%,#171b3c 100%);
+}
+header{
+  background:linear-gradient(100deg,rgba(13,42,88,.97),rgba(43,43,103,.96) 55%,rgba(105,65,28,.94));
+  border-bottom:1px solid rgba(151,190,255,.36);
+  box-shadow:0 12px 34px rgba(0,0,0,.2),0 1px 0 rgba(255,255,255,.07);
+}
+aside{
+  background:
+    radial-gradient(ellipse at 0 0,rgba(57,166,255,.36),transparent 48%),
+    radial-gradient(ellipse at 100% 45%,rgba(255,178,67,.22),transparent 44%),
+    linear-gradient(180deg,#142858 0%,#20204d 56%,#202d4d 100%);
+  border-right-color:rgba(142,184,255,.34);
+}
+.wrap .card{
+  border-color:rgba(156,183,255,.32);
+  box-shadow:0 14px 36px rgba(0,0,0,.22),inset 0 1px rgba(255,255,255,.11);
+}
+.wrap .card h2,.wrap .card .label{color:#f4f7ff}
+.g4>.card:nth-child(4n+1){background:linear-gradient(145deg,#1c78bd 0%,#17376c 70%,#17264d 100%)}
+.g4>.card:nth-child(4n+2){background:linear-gradient(145deg,#0d9b87 0%,#155b68 68%,#17294e 100%)}
+.g4>.card:nth-child(4n+3){background:linear-gradient(145deg,#c06b25 0%,#784528 58%,#25284e 100%)}
+.g4>.card:nth-child(4n+4){background:linear-gradient(145deg,#7657ce 0%,#493c91 62%,#1d2853 100%)}
+.stat .e{filter:drop-shadow(0 5px 14px rgba(255,255,255,.2))}
+.stat b{color:#fff;text-shadow:0 2px 18px rgba(99,178,255,.26)}
+.title h1{filter:drop-shadow(0 4px 18px rgba(88,177,255,.24))}
+.btn{filter:saturate(1.16) brightness(1.08)}
+.tabs button.on,.period button.on{filter:brightness(1.16);border-color:rgba(255,255,255,.48)}
+input,select,textarea{border-color:rgba(142,181,255,.42)}
+input:focus,select:focus,textarea:focus{border-color:#68eaff;box-shadow:0 0 0 4px rgba(85,234,255,.17),0 0 24px rgba(85,234,255,.14)}
+.chartbox,.tablewrap,.tx{
+  border-color:rgba(148,177,255,.32);
+  box-shadow:0 12px 28px rgba(0,0,0,.14),inset 0 1px rgba(255,255,255,.055);
+}
+body.light{
+  background:
+    radial-gradient(ellipse at 0 0,rgba(58,174,255,.2),transparent 34%),
+    radial-gradient(ellipse at 100% 0,rgba(255,185,73,.17),transparent 30%),
+    radial-gradient(ellipse at 82% 90%,rgba(165,126,255,.16),transparent 32%),
+    linear-gradient(135deg,#eaf5ff,#f4f0ff 55%,#fff4df);
+}
+body.light aside{
+  background:linear-gradient(180deg,#e6f5ff 0%,#eeeaff 55%,#fff0d9 100%);
+  border-right-color:rgba(86,123,190,.2);
+}
+body.light header{
+  background:linear-gradient(100deg,rgba(222,244,255,.98),rgba(237,231,255,.98) 55%,rgba(255,239,210,.98));
+  border-bottom-color:rgba(96,125,190,.2);
+}
+body.light .wrap .card{
+  border-color:rgba(91,119,183,.2);
+  box-shadow:0 12px 30px rgba(43,68,125,.1),inset 0 1px #fff;
+}
+body.light .wrap .card h2{color:#24345e}
+body.light .g4>.card:nth-child(4n+1){background:linear-gradient(145deg,#c9ebff,#f8fcff 82%)}
+body.light .g4>.card:nth-child(4n+2){background:linear-gradient(145deg,#c9f5e8,#f8fffc 82%)}
+body.light .g4>.card:nth-child(4n+3){background:linear-gradient(145deg,#ffe2bd,#fffaf3 82%)}
+body.light .g4>.card:nth-child(4n+4){background:linear-gradient(145deg,#e3d8ff,#fbf9ff 82%)}
+body.light .stat b{color:#20345f;text-shadow:none}
+body.light .stat small,body.light label{color:#46577e}
+body.light input,body.light select,body.light textarea{background:#fff;border-color:rgba(86,119,188,.25);color:#24345e}
+@media(max-width:800px){
+  header{background:linear-gradient(100deg,rgba(13,42,88,.99),rgba(43,43,103,.98),rgba(105,65,28,.97))}
+  .wrap .card{border-color:rgba(156,183,255,.3)}
+  .g4>.card:nth-child(4n+1){background:linear-gradient(145deg,#1c78bd,#17264d)}
+  .g4>.card:nth-child(4n+2){background:linear-gradient(145deg,#0d9b87,#17294e)}
+  .g4>.card:nth-child(4n+3){background:linear-gradient(145deg,#c06b25,#25284e)}
+  .g4>.card:nth-child(4n+4){background:linear-gradient(145deg,#7657ce,#1d2853)}
+}
+@media(prefers-reduced-motion:reduce){
+  .wrap .card{animation:none}
+}
