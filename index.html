@@ -139,6 +139,16 @@ input,select,textarea{font-size:16px;min-height:44px}
     <button type="button" id="editProfileName" class="profile-edit" title="Edit nama profil" aria-label="Edit nama profil">✎</button>
   </section>
   <nav id="nav">
+    <a class="on" data-view="dashboard"><i>🏠</i>Dashboard</a>
+    <a data-view="transactions"><i>🧾</i>Transaksi</a>
+    <a data-view="calendar"><i>📅</i>Kalender</a>
+    <a data-view="savings"><i>💰</i>Tabungan Bulanan</a>
+    <a data-view="analysis"><i>📊</i>Analisis</a>
+    <a data-view="settings"><i>⚙️</i>Pengaturan</a>
+    <a data-view="backup"><i>☁️</i>Backup &amp; Restore</a>
+    <a href="#" id="navExport"><i>📤</i>Ekspor Data</a>
+  </nav>
+  <nav id="androidNav" aria-label="Navigasi Android">
     <a class="on" data-view="dashboard"><i>⌂</i><span>Beranda</span></a>
     <a data-view="transactions"><i>▤</i><span>Transaksi</span></a>
     <a class="nav-add" data-view="add-expense" aria-label="Tambah Pengeluaran"><i>＋</i><span>Tambah</span></a>
@@ -389,7 +399,7 @@ function categoryIndex(t){
  return found>=0?found:4;
 }
 function catName(i){return CATS[Number(i)]?.n||"Lainnya"}
-function setView(name){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id==="view-"+name));document.querySelectorAll("#nav a[data-view]").forEach(a=>a.classList.toggle("on",a.dataset.view===name));if(name==="transactions")renderTransactions();if(name==="calendar")renderCalendar();if(name==="analysis")renderAnalysis();if(name==="savings")renderSavings();if(name==="add-expense"){resetTxForm();$("amt")?.focus({preventScroll:true})}if(name==="profile")renderProfile();window.scrollTo({top:0,behavior:"smooth"})}
+function setView(name){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id==="view-"+name));document.querySelectorAll("nav a[data-view]").forEach(a=>a.classList.toggle("on",a.dataset.view===name));if(name==="transactions")renderTransactions();if(name==="calendar")renderCalendar();if(name==="analysis")renderAnalysis();if(name==="savings")renderSavings();if(name==="add-expense"){resetTxForm();$("amt")?.focus({preventScroll:true})}if(name==="profile")renderProfile();window.scrollTo({top:0,behavior:"smooth"})}
 document.querySelectorAll("nav a[data-view]").forEach(a=>a.addEventListener("click",()=>setView(a.dataset.view)));
 document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>setView(b.dataset.go)));
 $("quickSettings").onclick=()=>setView("settings");
@@ -551,7 +561,8 @@ mobileMoreMenu?.querySelectorAll("[data-view]").forEach(el=>el.addEventListener(
 $("mobileExportBtn")?.addEventListener("click",()=>{closeMoreMenu();exportCSV();});
 $("mobileThemeBtn")?.addEventListener("click",()=>{setTheme(!document.body.classList.contains("light"));closeMoreMenu();});
 document.addEventListener("click",e=>{if(!mobileMoreMenu?.hidden&&!mobileMoreMenu.contains(e.target)&&!mobileMoreBtn?.contains(e.target))closeMoreMenu();});
-if(document.documentElement.classList.contains("android-app"))$("nav")?.classList.add("mobile-nav");
+if(document.documentElement.classList.contains("android-app"))$("androidNav")?.classList.add("mobile-nav");
+else{const expenseCard=document.querySelector("#view-add-expense .expense-entry-card");const dashboardGrid=document.querySelector("#view-dashboard .grid.g3");if(expenseCard&&dashboardGrid)dashboardGrid.appendChild(expenseCard);$("view-add-expense")?.remove();$("view-profile")?.remove();$("mobileMoreMenu")?.remove();$("mobileMoreBtn")?.remove();}
 function download(name,content,type){const blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
 function exportCSV(){const rows=[["Tanggal","Keterangan","Kategori","Jumlah"],...tx.map(t=>[t.date,t.description,catName(categoryIndex(t)),t.amount])];const csv=rows.map(r=>r.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\r\n");download("financial-report.csv","\ufeff"+csv,"text/csv;charset=utf-8");toast("File CSV berhasil dibuat")}
 function backup(){persist();download("backup-financial-report.json",JSON.stringify(state,null,2),"application/json");toast("Backup berhasil dibuat")}
