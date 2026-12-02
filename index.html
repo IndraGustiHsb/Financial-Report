@@ -139,30 +139,27 @@ input,select,textarea{font-size:16px;min-height:44px}
     <button type="button" id="editProfileName" class="profile-edit" title="Edit nama profil" aria-label="Edit nama profil">✎</button>
   </section>
   <nav id="nav">
-    <a class="on" data-view="dashboard"><i>⌂</i>Beranda</a>
-    <a data-view="transactions"><i>↕</i>Transaksi</a>
-    <a data-view="calendar"><i>▦</i>Kalender</a>
-    <a data-view="analysis"><i>▥</i>Laporan</a>
-    <a href="#" id="mobileMoreBtn" aria-expanded="false" aria-controls="mobileMoreMenu"><i>•••</i>Lainnya</a>
-    <a data-view="savings" data-secondary="true"><i>◇</i>Tabungan Bulanan</a>
-    <a data-view="settings" data-secondary="true"><i>⚙</i>Pengaturan</a>
-    <a data-view="backup" data-secondary="true"><i>☁</i>Backup &amp; Restore</a>
-    <a href="#" id="navExport" data-secondary="true"><i>⇧</i>Ekspor Data</a>
-    <div id="mobileMoreMenu" hidden>
-      <a data-view="savings"><i>◇</i>Tabungan Bulanan</a>
-      <a data-view="settings"><i>⚙</i>Pengaturan</a>
-      <a data-view="backup"><i>☁</i>Backup &amp; Restore</a>
-      <button type="button" id="mobileProfileBtn">◉ Edit Profil</button>
-      <button type="button" id="mobileExportBtn">⇧ Ekspor Data (CSV)</button>
-      <button type="button" id="mobileThemeBtn">◐ Ganti Tema</button>
-    </div>
-  </nav>
-  <div class="quote">“Hidup lebih tenang dengan keuangan yang terencana.”</div>
+    <a class="on" data-view="dashboard"><i>⌂</i><span>Beranda</span></a>
+    <a data-view="transactions"><i>▤</i><span>Transaksi</span></a>
+    <a class="nav-add" data-view="add-expense" aria-label="Tambah Pengeluaran"><i>＋</i><span>Tambah</span></a>
+    <a data-view="calendar"><i>▦</i><span>Kalender</span></a>
+    <a data-view="profile"><i>◉</i><span>Profil</span></a>
+  </nav>  <div class="quote">“Hidup lebih tenang dengan keuangan yang terencana.”</div>
   <div class="dm"><span>🌙 Dark Mode</span><button class="sw" id="theme" aria-label="Ganti tema"></button></div>
   <div style="text-align:center;color:var(--mut);font-size:12px">v2.0.0</div>
 </aside>
+<div id="mobileMoreMenu" hidden>
+  <div class="more-menu-title"><b>Menu lainnya</b><button type="button" id="mobileMoreClose" aria-label="Tutup menu">×</button></div>
+  <button type="button" data-view="analysis">📊 Laporan</button>
+  <button type="button" data-view="savings">💎 Tabungan Bulanan</button>
+  <button type="button" data-view="settings">⚙ Pengaturan</button>
+  <button type="button" data-view="backup">☁ Backup &amp; Restore</button>
+  <button type="button" id="mobileExportBtn">⇧ Ekspor Data (CSV)</button>
+  <button type="button" id="mobileThemeBtn">◐ Ganti Tema</button>
+</div>
+
 <main>
-<header><input class="search" id="q" placeholder="Cari transaksi... (Ctrl + K)"><div class="ic" title="Notifikasi">🔔</div><div class="ic" title="Pengaturan" id="quickSettings" style="cursor:pointer">⚙️</div><section id="cloudPanel" aria-label="Akun dan sinkronisasi"><button id="cloudToggle" type="button" aria-label="Akun dan sinkronisasi" aria-expanded="false" aria-controls="cloudMenu" title="Akun dan sinkronisasi">☁️<span id="cloudIndicator"></span></button><div id="cloudMenu" hidden><h3>☁️ Akun &amp; Sinkronisasi</h3><div id="loginPanel"><p>Login atau daftar untuk menyinkronkan data Android dan website.</p><input id="email" type="email" placeholder="Email" autocomplete="email"><input id="password" type="password" placeholder="Password (minimal 6 karakter)" autocomplete="current-password"><div class="cloud-actions"><button class="btn" id="loginBtn">Login</button><button class="btn secondary" id="registerBtn">Daftar</button></div></div><div id="accountPanel" hidden><p>Login sebagai <b id="accountEmail"></b></p><button class="btn secondary" id="logoutBtn">Keluar</button></div><p id="cloudStatus" role="status">Menyiapkan sinkronisasi...</p></div></section></header>
+<header><input class="search" id="q" placeholder="Cari transaksi... (Ctrl + K)"><div class="ic" title="Notifikasi">🔔</div><div class="ic" title="Pengaturan" id="quickSettings" style="cursor:pointer">⚙️</div><button type="button" id="mobileMoreBtn" class="mobile-more-trigger" aria-expanded="false" aria-controls="mobileMoreMenu" title="Menu lainnya">•••</button><section id="cloudPanel" aria-label="Akun dan sinkronisasi"><button id="cloudToggle" type="button" aria-label="Akun dan sinkronisasi" aria-expanded="false" aria-controls="cloudMenu" title="Akun dan sinkronisasi">☁️<span id="cloudIndicator"></span></button><div id="cloudMenu" hidden><h3>☁️ Akun &amp; Sinkronisasi</h3><div id="loginPanel"><p>Login atau daftar untuk menyinkronkan data Android dan website.</p><input id="email" type="email" placeholder="Email" autocomplete="email"><input id="password" type="password" placeholder="Password (minimal 6 karakter)" autocomplete="current-password"><div class="cloud-actions"><button class="btn" id="loginBtn">Login</button><button class="btn secondary" id="registerBtn">Daftar</button></div></div><div id="accountPanel" hidden><p>Login sebagai <b id="accountEmail"></b></p><button class="btn secondary" id="logoutBtn">Keluar</button></div><p id="cloudStatus" role="status">Menyiapkan sinkronisasi...</p></div></section></header>
 <div class="wrap">
   <section class="view active" id="view-dashboard">
     <div class="title"><h1>📊 Dashboard</h1><div>Selamat datang kembali, <b id="welcomeName">Indra</b>! 👋</div><span></span><div class="date" id="today"></div></div>
@@ -180,7 +177,19 @@ input,select,textarea{font-size:16px;min-height:44px}
       </div>
       <div>
         <div class="card"><h2>📈 Tren Pengeluaran</h2><div class="chartbox"><svg id="trendChart" viewBox="0 0 440 240" role="img" aria-label="Grafik tren pengeluaran"></svg></div></div>
-        <div class="card" style="margin-top:14px"><h2>⚡ Tambah Pengeluaran</h2><form id="txForm">
+        
+      </div>
+      <div>
+        <div class="card"><h2>📅 Kalender Keuangan</h2><div class="row" style="justify-content:space-between;margin-bottom:8px"><button class="mini" id="prevMonth">‹</button><b id="cm"></b><button class="mini" id="nextMonth">›</button></div><table class="cal" id="cal"></table><p class="muted" id="calendarHint" style="margin-top:8px;font-size:12px">Pilih tanggal untuk melihat transaksi.</p><div id="dashboardDayList" style="margin-top:8px"></div><button class="sm" type="button" id="openCalendar" style="width:100%">Lihat detail kalender →</button></div>
+        <div class="card allocation-card" style="margin-top:14px"><div class="row"><h2 style="margin:0">🪙 Alokasi Tabungan Bulanan</h2><button class="sm" data-go="savings" style="margin-left:auto">Atur Alokasi →</button></div><p class="muted" id="allocationSummary" style="margin:10px 0">Belum ada alokasi.</p><div id="dashboardAllocations"></div></div>
+        <div class="card" style="margin-top:14px"><h2>📁 Ekspor &amp; Backup Data</h2><div class="exp"><button id="csvBtn"><i>📗</i>Export CSV</button><button id="pdfBtn"><i>📕</i>Export PDF</button><button id="backupBtn"><i>☁️</i>Backup Data</button><button id="restoreBtn"><i>🔄</i>Restore Data</button></div></div>
+      </div>
+    </div>
+  </section>
+  <section class="view" id="view-add-expense">
+    <div class="title"><h1>＋ Tambah Pengeluaran</h1><span></span><div class="date">Catat transaksi</div></div>
+    <div class="expense-hero"><div class="expense-hero-icon">＋</div><div><b>Pengeluaran baru</b><small>Catat sekarang, pantau nanti</small></div></div>
+    <div class="card expense-entry-card"><h2>Catat pengeluaran baru</h2><p class="muted">Masukkan detail transaksi agar catatan keuangan tetap rapi.</p><form id="txForm">
           <input type="hidden" id="editId">
           <label>Upload Bukti Transaksi</label><input type="file" id="receipt" accept="image/*">
           <label>Jenis Pengeluaran</label><select id="cat"></select>
@@ -189,13 +198,6 @@ input,select,textarea{font-size:16px;min-height:44px}
           <label>Tanggal Transaksi</label><input id="txDate" type="date" required>
           <button class="btn" type="submit" id="saveTxBtn">💾 Simpan Transaksi</button><button class="btn secondary" type="button" id="cancelEdit" style="display:none">Batal Edit</button>
         </form></div>
-      </div>
-      <div>
-        <div class="card"><h2>📅 Kalender Keuangan</h2><div class="row" style="justify-content:space-between;margin-bottom:8px"><button class="mini" id="prevMonth">‹</button><b id="cm"></b><button class="mini" id="nextMonth">›</button></div><table class="cal" id="cal"></table><p class="muted" id="calendarHint" style="margin-top:8px;font-size:12px">Pilih tanggal untuk melihat transaksi.</p><div id="dashboardDayList" style="margin-top:8px"></div><button class="sm" type="button" id="openCalendar" style="width:100%">Lihat detail kalender →</button></div>
-        <div class="card allocation-card" style="margin-top:14px"><div class="row"><h2 style="margin:0">🪙 Alokasi Tabungan Bulanan</h2><button class="sm" data-go="savings" style="margin-left:auto">Atur Alokasi →</button></div><p class="muted" id="allocationSummary" style="margin:10px 0">Belum ada alokasi.</p><div id="dashboardAllocations"></div></div>
-        <div class="card" style="margin-top:14px"><h2>📁 Ekspor &amp; Backup Data</h2><div class="exp"><button id="csvBtn"><i>📗</i>Export CSV</button><button id="pdfBtn"><i>📕</i>Export PDF</button><button id="backupBtn"><i>☁️</i>Backup Data</button><button id="restoreBtn"><i>🔄</i>Restore Data</button></div></div>
-      </div>
-    </div>
   </section>
   <section class="view" id="view-transactions">
     <div class="title"><h1>🧾 Daftar Transaksi</h1><span></span><div class="date" id="txCount">0 transaksi</div></div>
@@ -231,6 +233,21 @@ input,select,textarea{font-size:16px;min-height:44px}
     <div class="card"><h2>Perbandingan Pengeluaran</h2><div class="period" id="compareTabs"><button class="on" data-period="monthly">Bulanan</button><button data-period="weekly">Mingguan</button><button data-period="daily">Harian</button></div><div class="chartbox" style="margin-top:16px"><svg id="compareChart" viewBox="0 0 700 300"></svg></div><div class="split" style="margin-top:12px"><div><small class="muted" id="periodOneLabel">Periode -1</small><h2 id="periodOneValue">Rp0</h2></div><div><small class="muted" id="periodTwoLabel">Periode -2</small><h2 id="periodTwoValue">Rp0</h2></div></div></div>
     <div class="card" style="margin-top:14px"><h2>Ringkasan Kategori Bulan Ini</h2><div id="categorySummary"></div></div>
   </section>
+  <section class="view" id="view-profile">
+    <div class="title"><h1>Profil Saya</h1><span></span></div>
+    <div class="profile-hero card">
+      <div class="profile-hero-glow"></div>
+      <img id="profilePagePhoto" src="./assets/financial-report-logo.svg" alt="Foto profil pengguna">
+      <div class="profile-hero-copy"><small>FINANCIAL REPORT MEMBER</small><h2 id="profilePageName">Pengguna</h2><p id="profilePageEmail">Akun pribadi</p></div>
+      <button type="button" class="profile-page-edit" id="profilePageEdit">✎ Edit Profil</button>
+    </div>
+    <div class="card profile-options">
+      <button type="button" id="profileUploadShortcut"><span>📷</span><div><b>Foto profil</b><small>Ganti foto akun Anda</small></div><i>›</i></button>
+      <button type="button" id="profileNameShortcut"><span>✎</span><div><b>Nama pengguna</b><small>Ubah nama yang tampil di aplikasi</small></div><i>›</i></button>
+      <button type="button" data-go="settings"><span>⚙</span><div><b>Pengaturan</b><small>Anggaran dan preferensi aplikasi</small></div><i>›</i></button>
+      <button type="button" id="profileAccountShortcut"><span>☁</span><div><b>Akun &amp; sinkronisasi</b><small>Login dan status data cloud</small></div><i>›</i></button>
+    </div>
+  </section>
   <section class="view" id="view-settings">
     <div class="title"><h1>⚙️ Pengaturan</h1><span></span></div>
     <div class="card"><h2>Profil &amp; Anggaran</h2><div class="formgrid"><div><label>Nama pengguna</label><input id="nameInput"></div><div><label>Anggaran bulanan (Rp)</label><input type="number" id="budgetInput" min="0"></div></div><button class="btn" id="saveSettings">Simpan Pengaturan</button><div class="settingrow"><span>Mode tampilan</span><button class="sm" id="theme2">Ganti Dark / Light Mode</button></div></div>
@@ -250,8 +267,12 @@ const $=id=>document.getElementById(id);
 const PROFILE_PHOTO_KEY="fin-profile-photo-v1";
 function renderProfile(){
   const name=String(state.user||DEFAULTS.user).trim()||DEFAULTS.user;
+  const photo=localStorage.getItem(PROFILE_PHOTO_KEY)||"./assets/financial-report-logo.svg";
   $("profileDisplayName").textContent=name;
-  $("profilePhoto").src=localStorage.getItem(PROFILE_PHOTO_KEY)||"./assets/financial-report-logo.svg";
+  $("profilePhoto").src=photo;
+  if($("profilePageName"))$("profilePageName").textContent=name;
+  if($("profilePagePhoto"))$("profilePagePhoto").src=photo;
+  if($("profilePageEmail"))$("profilePageEmail").textContent=$("accountEmail")?.textContent||"Akun pribadi";
 }
 $("uploadProfileBtn").addEventListener("click",()=>$("profilePhotoInput").click());
 $("profilePhotoInput").addEventListener("change",()=>{
@@ -278,6 +299,10 @@ $("profilePhotoInput").addEventListener("change",()=>{
   reader.readAsDataURL(file);
   $("profilePhotoInput").value="";
 });
+$("profilePageEdit")?.addEventListener("click",()=>$("editProfileName").click());
+$("profileNameShortcut")?.addEventListener("click",()=>$("editProfileName").click());
+$("profileUploadShortcut")?.addEventListener("click",()=>$("uploadProfileBtn").click());
+$("profileAccountShortcut")?.addEventListener("click",()=>{$("cloudMenu").hidden=false;$("cloudToggle").setAttribute("aria-expanded","true");window.scrollTo({top:0,behavior:"smooth"});});
 $("editProfileName").addEventListener("click",()=>{
   const next=prompt("Masukkan nama profil:",state.user||DEFAULTS.user);
   if(next===null)return;
@@ -364,7 +389,7 @@ function categoryIndex(t){
  return found>=0?found:4;
 }
 function catName(i){return CATS[Number(i)]?.n||"Lainnya"}
-function setView(name){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id==="view-"+name));document.querySelectorAll("nav a[data-view]").forEach(a=>a.classList.toggle("on",a.dataset.view===name));if(name==="transactions")renderTransactions();if(name==="calendar")renderCalendar();if(name==="analysis")renderAnalysis();if(name==="savings")renderSavings();window.scrollTo({top:0,behavior:"smooth"})}
+function setView(name){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id==="view-"+name));document.querySelectorAll("#nav a[data-view]").forEach(a=>a.classList.toggle("on",a.dataset.view===name));if(name==="transactions")renderTransactions();if(name==="calendar")renderCalendar();if(name==="analysis")renderAnalysis();if(name==="savings")renderSavings();if(name==="add-expense"){resetTxForm();$("amt")?.focus({preventScroll:true})}if(name==="profile")renderProfile();window.scrollTo({top:0,behavior:"smooth"})}
 document.querySelectorAll("nav a[data-view]").forEach(a=>a.addEventListener("click",()=>setView(a.dataset.view)));
 document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>setView(b.dataset.go)));
 $("quickSettings").onclick=()=>setView("settings");
@@ -519,31 +544,14 @@ $("theme").onclick=$("theme2").onclick=()=>setTheme(!document.body.classList.con
 if(localStorage.getItem("fin-theme")==="l")setTheme(true);
 if(document.documentElement.classList.contains("android-app")) $("nav").classList.add("mobile-nav");
 const mobileMoreBtn=$("mobileMoreBtn"),mobileMoreMenu=$("mobileMoreMenu");
-mobileMoreBtn?.addEventListener("click",e=>{
-  e.preventDefault();
-  const open=mobileMoreMenu.hidden;
-  mobileMoreMenu.hidden=!open;
-  mobileMoreBtn.setAttribute("aria-expanded",String(open));
-});
-mobileMoreMenu?.querySelectorAll("a[data-view]").forEach(a=>a.addEventListener("click",()=>{
-  mobileMoreMenu.hidden=true;
-  mobileMoreBtn?.setAttribute("aria-expanded","false");
-}));
-$("mobileExportBtn")?.addEventListener("click",()=>{
-  mobileMoreMenu.hidden=true;
-  mobileMoreBtn?.setAttribute("aria-expanded","false");
-  exportCSV();
-});
-$("mobileThemeBtn")?.addEventListener("click",()=>{
-  setTheme(!document.body.classList.contains("light"));
-  mobileMoreMenu.hidden=true;
-  mobileMoreBtn?.setAttribute("aria-expanded","false");
-});
-$("mobileProfileBtn")?.addEventListener("click",()=>{
-  mobileMoreMenu.hidden=true;
-  mobileMoreBtn?.setAttribute("aria-expanded","false");
-  $("editProfileName")?.click();
-});
+function closeMoreMenu(){if(mobileMoreMenu)mobileMoreMenu.hidden=true;mobileMoreBtn?.setAttribute("aria-expanded","false")}
+mobileMoreBtn?.addEventListener("click",e=>{e.preventDefault();const open=mobileMoreMenu.hidden;mobileMoreMenu.hidden=!open;mobileMoreBtn.setAttribute("aria-expanded",String(open));});
+$("mobileMoreClose")?.addEventListener("click",closeMoreMenu);
+mobileMoreMenu?.querySelectorAll("[data-view]").forEach(el=>el.addEventListener("click",()=>{setView(el.dataset.view);closeMoreMenu()}));
+$("mobileExportBtn")?.addEventListener("click",()=>{closeMoreMenu();exportCSV();});
+$("mobileThemeBtn")?.addEventListener("click",()=>{setTheme(!document.body.classList.contains("light"));closeMoreMenu();});
+document.addEventListener("click",e=>{if(!mobileMoreMenu?.hidden&&!mobileMoreMenu.contains(e.target)&&!mobileMoreBtn?.contains(e.target))closeMoreMenu();});
+if(document.documentElement.classList.contains("android-app"))$("nav")?.classList.add("mobile-nav");
 function download(name,content,type){const blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
 function exportCSV(){const rows=[["Tanggal","Keterangan","Kategori","Jumlah"],...tx.map(t=>[t.date,t.description,catName(categoryIndex(t)),t.amount])];const csv=rows.map(r=>r.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\r\n");download("financial-report.csv","\ufeff"+csv,"text/csv;charset=utf-8");toast("File CSV berhasil dibuat")}
 function backup(){persist();download("backup-financial-report.json",JSON.stringify(state,null,2),"application/json");toast("Backup berhasil dibuat")}
