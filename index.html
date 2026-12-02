@@ -515,6 +515,7 @@ $("saveSettings").onclick=()=>{state.user=$("nameInput").value.trim()||DEFAULTS.
 function setTheme(light){document.body.classList.toggle("light",light);localStorage.setItem("fin-theme",light?"l":"d")}
 $("theme").onclick=$("theme2").onclick=()=>setTheme(!document.body.classList.contains("light"));
 if(localStorage.getItem("fin-theme")==="l")setTheme(true);
+if(document.documentElement.classList.contains("android-app")) $("nav").classList.add("mobile-nav");
 const mobileMoreBtn=$("mobileMoreBtn"),mobileMoreMenu=$("mobileMoreMenu");
 mobileMoreBtn?.addEventListener("click",e=>{
   e.preventDefault();
