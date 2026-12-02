@@ -301,7 +301,7 @@ $("profilePhotoInput").addEventListener("change",()=>{
 });
 $("profilePageEdit")?.addEventListener("click",()=>$("editProfileName").click());
 $("profileNameShortcut")?.addEventListener("click",()=>$("editProfileName").click());
-$("profileUploadShortcut")?.addEventListener("click",()=>$("uploadProfileBtn").click());
+$("profileUploadShortcut")?.addEventListener("click",()=>$("profilePhotoInput").click());
 $("profileAccountShortcut")?.addEventListener("click",()=>{$("cloudMenu").hidden=false;$("cloudToggle").setAttribute("aria-expanded","true");window.scrollTo({top:0,behavior:"smooth"});});
 $("editProfileName").addEventListener("click",()=>{
   const next=prompt("Masukkan nama profil:",state.user||DEFAULTS.user);
