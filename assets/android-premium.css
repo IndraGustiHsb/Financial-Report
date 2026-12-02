@@ -1064,3 +1064,149 @@ body.light input,body.light select,body.light textarea{background:#fff;border-co
 @media(prefers-reduced-motion:reduce){
   .wrap .card{animation:none}
 }
+
+
+/* ===== LUXURY FINTECH ANDROID — selected visual direction =====
+   Additive presentation-only layer. Keeps all app logic, data and Firebase untouched. */
+:root{
+  --lux-gold:#e7bd62;
+  --lux-gold-bright:#ffd982;
+  --lux-gold-deep:#9c7028;
+  --lux-orange:#f28b35;
+  --lux-black:#070707;
+  --lux-panel:#11100e;
+  --lux-gold-line:rgba(231,189,98,.28);
+}
+body:not(.light){
+  background:
+    radial-gradient(ellipse at 12% 2%,rgba(221,167,65,.13),transparent 30%),
+    radial-gradient(ellipse at 92% 18%,rgba(242,139,53,.09),transparent 27%),
+    radial-gradient(ellipse at 50% 100%,rgba(185,137,48,.07),transparent 38%),
+    linear-gradient(145deg,#050505 0%,#0b0a08 52%,#100d08 100%);
+}
+body:not(.light) aside{
+  background:linear-gradient(180deg,#15120c 0%,#090909 65%,#050505 100%);
+  border-right-color:rgba(231,189,98,.2);
+}
+body:not(.light) .brand:after{
+  background:linear-gradient(90deg,transparent,rgba(255,217,130,.65),rgba(242,139,53,.35),transparent);
+}
+body:not(.light) .brand-logo{filter:drop-shadow(0 0 15px rgba(231,189,98,.42))}
+body:not(.light) .title h1{
+  background:linear-gradient(100deg,#fff7df 0%,#f6d27e 48%,#d68c35 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  text-shadow:0 5px 24px rgba(222,166,65,.12);
+}
+body:not(.light) header{
+  background:rgba(8,8,7,.86);
+  border-bottom-color:var(--lux-gold-line);
+}
+body:not(.light) header .search,
+body:not(.light) header .ic,
+body:not(.light) .date{
+  background:linear-gradient(145deg,rgba(35,29,18,.92),rgba(15,14,12,.96));
+  border-color:var(--lux-gold-line);
+}
+body:not(.light) .card{
+  background:linear-gradient(150deg,rgba(30,25,16,.98),rgba(12,12,11,.99) 72%);
+  border-color:rgba(231,189,98,.2);
+  box-shadow:0 16px 38px rgba(0,0,0,.36),inset 0 1px rgba(255,231,180,.07);
+}
+body:not(.light) .card:before{
+  background:linear-gradient(90deg,transparent,rgba(255,220,145,.58),rgba(242,139,53,.3),transparent);
+}
+body:not(.light) .g4>.card:nth-child(1){
+  background:linear-gradient(135deg,rgba(104,75,25,.68),rgba(20,17,12,.98) 72%);
+  border-color:rgba(255,211,119,.42);
+}
+body:not(.light) .g4>.card:nth-child(2){
+  background:linear-gradient(135deg,rgba(15,75,70,.56),rgba(13,13,12,.98) 72%);
+}
+body:not(.light) .g4>.card:nth-child(3){
+  background:linear-gradient(135deg,rgba(106,48,19,.58),rgba(15,13,11,.98) 72%);
+}
+body:not(.light) .g4>.card:nth-child(4){
+  background:linear-gradient(135deg,rgba(72,54,91,.58),rgba(14,12,15,.98) 72%);
+}
+body:not(.light) .stat .e{filter:drop-shadow(0 4px 13px rgba(238,184,83,.25))}
+body:not(.light) .stat b{text-shadow:0 2px 18px rgba(231,189,98,.15)}
+body:not(.light) nav a.on{
+  color:#fff3d0;
+  background:linear-gradient(110deg,rgba(151,105,31,.42),rgba(83,53,16,.3));
+  border-color:rgba(255,213,126,.42);
+  box-shadow:0 7px 22px rgba(184,132,43,.16),inset 0 0 16px rgba(255,213,126,.07);
+}
+body:not(.light) nav a:hover{background:rgba(191,143,55,.13);border-color:rgba(231,189,98,.22)}
+body:not(.light) .tabs button,
+body:not(.light) .period button,
+body:not(.light) .sm,
+body:not(.light) .mini,
+body:not(.light) input,
+body:not(.light) select,
+body:not(.light) textarea{
+  background:linear-gradient(145deg,#211b11,#11100d);
+  border-color:rgba(231,189,98,.22);
+}
+body:not(.light) .tabs button.on,
+body:not(.light) .period button.on{
+  color:#211606;background:linear-gradient(110deg,#d49c3d,#ffe19a);
+  border-color:#f6d27e;box-shadow:0 7px 20px rgba(221,166,65,.2);
+}
+body:not(.light) .btn{
+  color:#211606;background:linear-gradient(110deg,#b9822d,#f5cf78 58%,#e89a3c);
+  border:1px solid rgba(255,230,170,.5);
+  box-shadow:0 9px 24px rgba(192,137,44,.22);
+}
+body:not(.light) .btn.secondary{
+  color:#f4d58e;background:linear-gradient(145deg,#292113,#14110c);
+  border:1px solid rgba(231,189,98,.28);box-shadow:none;
+}
+body:not(.light) #cloudToggle{
+  background:linear-gradient(145deg,#332713,#17120a);
+  border-color:rgba(231,189,98,.42);
+}
+body:not(.light) .profile-card{
+  background:linear-gradient(120deg,rgba(231,189,98,.13),rgba(242,139,53,.07));
+  border-color:rgba(231,189,98,.28);
+}
+body:not(.light) .profile-photo{border-color:#e7bd62;box-shadow:0 0 0 4px rgba(231,189,98,.12),0 0 22px rgba(231,189,98,.18)}
+body:not(.light) .profile-camera{background:linear-gradient(135deg,#b9822d,#f5cf78);color:#211606}
+body:not(.light) .profile-edit{background:rgba(231,189,98,.12);border-color:rgba(231,189,98,.32);color:#ffe3a0}
+body:not(.light) .quote{
+  background:linear-gradient(145deg,#302411,#15110a);
+  border-color:rgba(231,189,98,.3);color:#f6dfaa;
+}
+body:not(.light) .chartbox,
+body:not(.light) .tablewrap{border-color:rgba(231,189,98,.18)}
+body.light{
+  background:radial-gradient(ellipse at 8% 0%,rgba(226,177,75,.13),transparent 32%),#f6f3eb;
+}
+body.light aside{background:linear-gradient(180deg,#fffdf7,#f3eddf);border-right-color:#e6d8b9}
+body.light .title h1{background:linear-gradient(100deg,#5b4218,#b17b24 60%,#8b5420);-webkit-background-clip:text;background-clip:text;color:transparent}
+body.light .card{background:linear-gradient(145deg,#fffefa,#f8f4e9);border-color:rgba(170,128,53,.2)}
+body.light .g4>.card:nth-child(1){background:linear-gradient(145deg,#fff5d9,#fffefa)}
+body.light .g4>.card:nth-child(2){background:linear-gradient(145deg,#e5f7ef,#fffefa)}
+body.light .g4>.card:nth-child(3){background:linear-gradient(145deg,#fff0e2,#fffefa)}
+body.light .g4>.card:nth-child(4){background:linear-gradient(145deg,#f1eaff,#fffefa)}
+body.light nav a.on{background:linear-gradient(110deg,#f4e4bd,#fff8e9);border-color:#ddbd78;color:#654514}
+@media(max-width:800px){
+  body:not(.light) aside{background:rgba(10,9,7,.97);border-bottom-color:rgba(231,189,98,.24)}
+  body:not(.light) nav{
+    background:rgba(9,8,7,.97);border-top-color:rgba(231,189,98,.28);
+    box-shadow:0 -12px 34px rgba(0,0,0,.48);
+  }
+  body:not(.light) nav a{color:#c7b88f}
+  body:not(.light) nav a.on{color:#ffe6a8;background:linear-gradient(180deg,rgba(155,111,38,.36),rgba(64,44,15,.34))}
+  body:not(.light) .card{border-radius:17px}
+  body:not(.light) .g4>.card:nth-child(1){box-shadow:0 12px 28px rgba(185,135,45,.12),inset 0 1px rgba(255,230,170,.08)}
+}
+@media(prefers-reduced-motion:no-preference){
+  body:not(.light) .g4>.card:nth-child(1){animation:luxGoldRise .65s both}
+  body:not(.light) .g4>.card:nth-child(2){animation:luxGoldRise .65s .07s both}
+  body:not(.light) .g4>.card:nth-child(3){animation:luxGoldRise .65s .14s both}
+  body:not(.light) .g4>.card:nth-child(4){animation:luxGoldRise .65s .21s both}
+  @keyframes luxGoldRise{from{opacity:.65;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+}
+@media(prefers-reduced-motion:reduce){
+  body:not(.light)::before,body:not(.light)::after{animation:none}
+}
