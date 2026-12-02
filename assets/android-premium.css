@@ -198,3 +198,116 @@ body.light input,body.light select,body.light textarea{background:#f7f9ff}
   .g4>.card:nth-child(4){animation-delay:.18s}
   @keyframes ultimateRise{from{opacity:.55;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
 }
+
+
+/* LUXURY FINTECH REFRESH — ambient lighting, polished surfaces and restrained motion.
+   CSS-only enhancement; all application behavior and financial calculations stay intact. */
+:root{
+  --lux-blue:#4b91ff;
+  --lux-cyan:#38e4f2;
+  --lux-purple:#a78bfa;
+  --lux-border:rgba(112,157,255,.22);
+  --lux-shadow:0 22px 60px rgba(0,0,0,.28);
+}
+body{isolation:isolate}
+body:not(.light)::before,
+body:not(.light)::after{
+  content:"";position:fixed;z-index:-1;pointer-events:none;border-radius:50%;
+  filter:blur(72px);opacity:.2;transform:translateZ(0);
+}
+body:not(.light)::before{
+  width:380px;height:380px;top:10%;left:20%;
+  background:radial-gradient(circle,rgba(39,125,255,.42),transparent 68%);
+  animation:luxDriftA 19s ease-in-out infinite alternate;
+}
+body:not(.light)::after{
+  width:340px;height:340px;right:4%;bottom:4%;
+  background:radial-gradient(circle,rgba(130,78,255,.34),transparent 68%);
+  animation:luxDriftB 23s ease-in-out infinite alternate;
+}
+@keyframes luxDriftA{0%{transform:translate3d(-22px,-12px,0)}100%{transform:translate3d(42px,32px,0)}}
+@keyframes luxDriftB{0%{transform:translate3d(18px,24px,0)}100%{transform:translate3d(-36px,-28px,0)}}
+aside{
+  background:linear-gradient(165deg,rgba(10,20,51,.99),rgba(5,11,30,.99));
+  box-shadow:12px 0 44px rgba(0,0,0,.12);
+}
+.brand{position:relative}
+.brand:after{
+  content:"";position:absolute;left:8px;right:8px;bottom:0;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(84,153,255,.5),rgba(167,139,250,.35),transparent);
+}
+.brand-logo{filter:drop-shadow(0 0 16px rgba(56,155,255,.48))}
+nav a{position:relative;overflow:hidden;border-radius:13px}
+nav a:before{
+  content:"";position:absolute;inset:0;opacity:0;pointer-events:none;
+  background:linear-gradient(100deg,transparent,rgba(117,174,255,.12),transparent);
+  transform:translateX(-100%);transition:transform .55s ease,opacity .25s ease;
+}
+nav a:hover:before{opacity:1;transform:translateX(100%)}
+nav a.on{background:linear-gradient(105deg,rgba(39,105,255,.27),rgba(94,91,220,.12));border-color:rgba(91,151,255,.24)}
+header{box-shadow:0 10px 34px rgba(0,0,0,.12)}
+header .search{transition:border-color .2s ease,box-shadow .2s ease,background .2s ease}
+header .search:focus{background:rgba(17,34,76,.96);box-shadow:0 0 0 4px rgba(55,133,255,.12),0 8px 28px rgba(25,102,255,.12)}
+.title h1{background:linear-gradient(100deg,#f4f7ff 8%,#9bc8ff 54%,#c4b5fd 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.card{
+  position:relative;
+  box-shadow:0 14px 38px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.045);
+  transition:transform .28s cubic-bezier(.2,.75,.25,1),border-color .28s ease,box-shadow .28s ease,filter .28s ease;
+}
+.card:before{
+  content:"";position:absolute;left:16px;right:16px;top:0;height:1px;pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(119,178,255,.48),rgba(174,146,255,.3),transparent);
+  opacity:.7;
+}
+@media(hover:hover) and (min-width:801px){
+  .card:hover{transform:translateY(-3px);border-color:rgba(105,161,255,.42);box-shadow:0 22px 48px rgba(0,0,0,.28),0 0 28px rgba(40,116,255,.07),inset 0 1px rgba(255,255,255,.06)}
+  .g4>.card:hover{filter:saturate(1.12)}
+}
+.g4>.card{isolation:isolate}
+.g4>.card:after{
+  content:"";position:absolute;width:150px;height:150px;right:-62px;top:-76px;border-radius:50%;
+  background:radial-gradient(circle,rgba(111,170,255,.16),transparent 70%);
+  pointer-events:none;z-index:-1;transition:transform .5s ease,opacity .5s ease;
+}
+@media(hover:hover){.g4>.card:hover:after{transform:scale(1.45) translate(-8px,8px);opacity:1}}
+.stat .e{filter:drop-shadow(0 5px 13px rgba(64,151,255,.3))}
+.stat b{text-shadow:0 2px 18px rgba(79,145,255,.12)}
+.btn,.sm,.mini,.tabs button,.period button{
+  position:relative;overflow:hidden;transition:transform .2s ease,filter .2s ease,box-shadow .2s ease,border-color .2s ease;
+}
+.btn:before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(110deg,transparent 20%,rgba(255,255,255,.18) 48%,transparent 76%);
+  transform:translateX(-130%);transition:transform .65s ease;
+}
+@media(hover:hover){.btn:hover:before{transform:translateX(130%)}.btn:hover{filter:brightness(1.08);box-shadow:0 12px 28px rgba(33,111,255,.28)}}
+.sm:hover,.mini:hover{border-color:rgba(104,164,255,.55);filter:brightness(1.12)}
+.tabs button.on,.period button.on{box-shadow:0 7px 22px rgba(47,123,255,.28),inset 0 1px rgba(255,255,255,.2)}
+.chartbox,.tablewrap{border:1px solid rgba(91,133,220,.18);box-shadow:inset 0 1px rgba(255,255,255,.025),0 12px 30px rgba(0,0,0,.1)}
+.data tbody tr{transition:background .18s ease}
+.data tbody tr:hover{background:rgba(64,125,255,.075)}
+input,select,textarea{transition:border-color .2s ease,box-shadow .2s ease,background .2s ease}
+input:focus,select:focus,textarea:focus{box-shadow:0 0 0 4px rgba(55,133,255,.12),0 6px 20px rgba(25,102,255,.08)}
+#cloudToggle{box-shadow:0 7px 24px rgba(36,124,255,.18),inset 0 1px rgba(255,255,255,.08)}
+#cloudToggle.connected{box-shadow:0 0 0 3px rgba(25,224,138,.08),0 8px 28px rgba(25,224,138,.12)}
+.quote{position:relative;overflow:hidden}
+.quote:after{content:"✦";position:absolute;right:14px;top:10px;color:rgba(140,181,255,.42);font-size:18px;text-shadow:0 0 16px rgba(79,145,255,.5)}
+.toast{backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+body.light:before,body.light:after{display:none}
+body.light aside{box-shadow:10px 0 34px rgba(35,58,112,.06)}
+body.light .title h1{background:linear-gradient(100deg,#182b58,#2868c8 60%,#7453bb);-webkit-background-clip:text;background-clip:text;color:transparent}
+body.light .card{border-color:rgba(85,117,190,.16);box-shadow:0 12px 32px rgba(35,58,112,.075),inset 0 1px #fff}
+body.light .card:before{background:linear-gradient(90deg,transparent,rgba(58,117,220,.22),transparent)}
+@media(max-width:800px){
+  body:not(.light)::before{width:220px;height:220px;filter:blur(55px);opacity:.14}
+  body:not(.light)::after{width:200px;height:200px;filter:blur(55px);opacity:.12}
+  .card{box-shadow:0 10px 26px rgba(0,0,0,.17),inset 0 1px rgba(255,255,255,.04)}
+  .card:before{left:12px;right:12px}
+  .title h1{font-size:22px}
+  nav a:before{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  body:not(.light)::before,body:not(.light)::after{animation:none}
+  .card,.btn,.sm,.mini,.tabs button,.period button,nav a{transition:none}
+  .btn:before,nav a:before{display:none}
+}
