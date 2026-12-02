@@ -259,7 +259,7 @@ $("profilePhotoInput").addEventListener("change",()=>{
   reader.onerror=()=>toast("File foto gagal dibaca");
   reader.readAsDataURL(file);
   $("profilePhotoInput").value="";
-};
+});
 $("editProfileName").addEventListener("click",()=>{
   const next=prompt("Masukkan nama profil:",state.user||DEFAULTS.user);
   if(next===null)return;
