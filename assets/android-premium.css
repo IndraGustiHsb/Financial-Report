@@ -1807,3 +1807,63 @@ html.android-app body.light .profile-options>button{color:#4a3717;border-color:#
 
 html.android-app #nav{display:none!important}
 html.android-app #androidNav.mobile-nav{display:flex}
+
+
+/* ANDROID NAV FIX — keep the bottom navigation visible in BOTH orientations.
+   Explicitly override inherited nav/layout rules and prevent portrait-only clipping. */
+html.android-app #androidNav.mobile-nav,
+html.android-app body #androidNav.mobile-nav{
+  display:flex!important;
+  visibility:visible!important;
+  opacity:1!important;
+  position:fixed!important;
+  left:10px!important;
+  right:10px!important;
+  bottom:calc(8px + env(safe-area-inset-bottom, 0px))!important;
+  top:auto!important;
+  width:auto!important;
+  height:auto!important;
+  min-height:76px!important;
+  max-height:none!important;
+  z-index:9999!important;
+  flex-direction:row!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  gap:4px!important;
+  margin:0!important;
+  padding:8px 8px calc(8px + env(safe-area-inset-bottom, 0px))!important;
+  transform:none!important;
+  clip:auto!important;
+  overflow:visible!important;
+  pointer-events:auto!important;
+}
+html.android-app #androidNav.mobile-nav>a{
+  display:flex!important;
+  visibility:visible!important;
+  opacity:1!important;
+}
+html.android-app body{
+  padding-bottom:calc(112px + env(safe-area-inset-bottom, 0px))!important;
+}
+@media screen and (orientation:portrait){
+  html.android-app #androidNav.mobile-nav{
+    display:flex!important;
+    position:fixed!important;
+    left:10px!important;
+    right:10px!important;
+    bottom:calc(8px + env(safe-area-inset-bottom, 0px))!important;
+    top:auto!important;
+    z-index:9999!important;
+  }
+}
+@media screen and (orientation:landscape){
+  html.android-app #androidNav.mobile-nav{
+    display:flex!important;
+    position:fixed!important;
+    left:10px!important;
+    right:10px!important;
+    bottom:calc(8px + env(safe-area-inset-bottom, 0px))!important;
+    top:auto!important;
+    z-index:9999!important;
+  }
+}
