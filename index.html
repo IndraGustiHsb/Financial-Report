@@ -539,6 +539,11 @@ $("mobileThemeBtn")?.addEventListener("click",()=>{
   mobileMoreMenu.hidden=true;
   mobileMoreBtn?.setAttribute("aria-expanded","false");
 });
+$("mobileProfileBtn")?.addEventListener("click",()=>{
+  mobileMoreMenu.hidden=true;
+  mobileMoreBtn?.setAttribute("aria-expanded","false");
+  $("editProfileName")?.click();
+});
 function download(name,content,type){const blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
 function exportCSV(){const rows=[["Tanggal","Keterangan","Kategori","Jumlah"],...tx.map(t=>[t.date,t.description,catName(categoryIndex(t)),t.amount])];const csv=rows.map(r=>r.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\r\n");download("financial-report.csv","\ufeff"+csv,"text/csv;charset=utf-8");toast("File CSV berhasil dibuat")}
 function backup(){persist();download("backup-financial-report.json",JSON.stringify(state,null,2),"application/json");toast("Backup berhasil dibuat")}
